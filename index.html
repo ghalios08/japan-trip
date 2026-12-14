@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>George Halios Japan Trip</title>
+<meta name="claude:search" content="A trip page for a two-week Japan trip in May 2027, from Tokyo through the Japanese Alps by small rental car to Kyoto and Osaka. It has an interactive route map where you pick a day to see its stops, trip notes, a day-by-day plan, where we sleep, a per-person budget and what a friend needs to join. Indigo and vermilion travel poster style, like a shareable itinerary microsite.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e131d);--ink:light-dark(#15181e,#eceef2);--mute:light-dark(#5a6070,#a6adbb);
+--line:light-dark(#e3e1dc,#263042);--stone:light-dark(#efece6,#151b27);
+--ai:light-dark(#1c3354,#111c30);--ai2:light-dark(#24426b,#182742);--land:light-dark(#f3f0ea,#2a3550);--landedge:light-dark(#c9c3b6,#3d4a69);
+--shu:#e2401c;--shu2:light-dark(#c8341a,#ff6a45);--onai:#f4f2ee}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:900}
+h2{font-size:clamp(28px,4vw,42px);margin-bottom:12px}
+h3{font-size:19px;font-weight:700}
+p{margin:0 0 12px}
+.lead{font-size:17px;max-width:68ch;color:var(--mute)}
+nav{position:sticky;top:0;z-index:5;background:var(--ai);color:var(--onai);display:flex;gap:20px;align-items:center;padding:12px max(5vw,16px);border-bottom:1px solid rgba(255,255,255,.08)}
+nav b{font-weight:900;white-space:nowrap;margin-right:auto}
+nav .scroll{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none}
+nav .scroll a{flex:none;text-decoration:none;opacity:.85;padding:6px 0}
+nav .scroll a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.hero{background:var(--ai);color:var(--onai)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);align-items:start}
+.hero h1{font-size:clamp(36px,5.4vw,56px);margin:8px 0 16px}
+.hero .sub{font-size:18px;opacity:.88;max-width:40ch}
+.dates{display:inline-block;background:var(--shu);color:#fff;font-weight:700;padding:4px 12px;border-radius:4px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;margin-top:28px}
+.figs div{border-top:1px solid rgba(255,255,255,.25);padding-top:10px}
+.figs strong{display:block;font-size:clamp(28px,3.4vw,38px);font-weight:900;line-height:1.1}
+.figs span{font-size:14px;opacity:.8}
+.mapbox{background:var(--ai2);border-radius:10px;padding:10px;position:relative}
+svg.map{display:block;width:100%;height:auto}
+.map .land{fill:var(--land);stroke:var(--landedge);stroke-width:1}
+.map .sea{fill:rgba(244,242,238,.6);font-size:22px;font-style:italic;letter-spacing:.02em}
+.map .alps{fill:var(--mute);font-size:20px;font-style:italic}
+.map .car{fill:none;stroke:var(--shu);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.map .rail{fill:none;stroke:#1c3354;stroke-width:3;stroke-dasharray:2 9;stroke-linecap:round}
+:root[data-theme=dark] .map .rail{stroke:#c9d3e6}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .map .rail{stroke:#c9d3e6}}
+.map .tag{font-size:20px;font-weight:700}
+.map .tag.carT{fill:var(--shu2)}.map .tag.railT{fill:var(--ink)}
+.map .stop circle{fill:#fff;stroke:#15181e;stroke-width:2.5;transition:r .15s}
+.map .stop text{font-size:23px;font-weight:700;fill:#15181e;paint-order:stroke;stroke:var(--land);stroke-width:5px;stroke-linejoin:round}
+:root[data-theme=dark] .map .stop text{fill:#eceef2}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .map .stop text{fill:#eceef2}}
+.map .stop.on circle{fill:var(--shu);stroke:#fff;r:13}
+.map .stop.off{opacity:.28}
+.mini{position:absolute;right:16px;bottom:16px;width:22%;max-width:120px}
+.mini path{fill:var(--land);stroke:var(--landedge)}
+.mini rect{fill:none;stroke:var(--shu);stroke-width:3}
+.picker{margin-top:14px}
+.picker .scroll{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}
+.picker button{flex:none;min-width:44px;height:44px;border-radius:22px;border:1px solid rgba(255,255,255,.35);background:transparent;color:var(--onai);font:700 15px/1 inherit;cursor:pointer;padding:0 12px;scroll-snap-align:start}
+.picker button[aria-pressed=true]{background:var(--shu);border-color:var(--shu);color:#fff}
+.picker button:focus-visible,a:focus-visible{outline:3px solid #ffd27a;outline-offset:2px}
+.cap{min-height:3.4em;margin-top:10px;font-size:16px}
+.cap b{display:block;font-size:18px}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:28px}
+.act h3{padding-bottom:10px;border-bottom:3px solid var(--ink);margin-bottom:6px}
+.act.alps h3{border-color:var(--shu)}
+.act .meta{color:var(--mute);font-size:14px;margin-bottom:8px}
+.day{display:grid;grid-template-columns:48px minmax(0,1fr);gap:10px;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.day:hover .t{text-decoration:underline;text-underline-offset:3px}
+.day .n{font-weight:900;font-size:26px;line-height:1}
+.day .n small{display:block;font-size:13px;font-weight:500;color:var(--mute);margin-top:4px}
+.day .t{font-weight:700;display:block}
+.day p{margin:4px 0 6px;font-size:15px}
+.day .s{font-size:14px;color:var(--mute)}
+.act.alps .day .n{color:var(--shu2)}
+.stone{background:var(--stone)}
+.stays{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:24px;background:var(--line);border:2px solid var(--line);border-radius:8px;overflow:hidden}
+.stay{background:var(--bg);padding:18px}
+.stay .nights{font-size:13px;color:var(--mute)}
+.stay h3{margin:2px 0 6px}
+.stay .price{font-weight:900;font-size:22px}
+.stay .price small{font-weight:500;font-size:13px;color:var(--mute)}
+.stay.special{background:var(--shu);color:#fff}
+.stay.special .nights,.stay.special .price small{color:rgba(255,255,255,.85)}
+.budget{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,64px);align-items:start}
+.big{font-size:clamp(54px,8vw,92px);font-weight:900;line-height:1;color:var(--shu2)}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 4.2em;gap:12px;align-items:center;font-size:15px}
+.bar i{display:block;height:22px;background:light-dark(#b9b4aa,#46506a);border-radius:3px}
+.bar.buf i{background:var(--shu)}
+.bar em{font-style:normal;font-weight:700;text-align:right}
+.bar.tot{border-top:2px solid var(--ink);padding-top:8px;font-weight:700}
+.note{font-size:14px;color:var(--mute);margin-top:14px}
+.join{background:var(--ai);color:var(--onai)}
+.join .lead{color:rgba(244,242,238,.85)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:28px}
+.cols h3{margin-bottom:8px}
+.cols ul{margin:0;padding-left:1.1em}
+.cols li{margin-bottom:8px}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;margin-top:24px}
+.step{background:var(--stone);padding:16px}
+.step b{display:block;color:var(--shu2);font-size:18px}
+.step span{font-size:15px}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px;margin-top:28px}
+.tips h3{font-size:17px;margin-bottom:6px}
+.tips p{font-size:15px}
+footer{background:var(--ai);color:var(--onai);font-size:14px}
+footer .src{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px}
+footer a{opacity:.85}
+.notes{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,64px);align-items:start}
+#nf{display:grid;gap:10px;margin-top:18px}
+#nf label{font-size:14px;font-weight:700}
+#nf textarea,#nf select{font:16px/1.5 inherit;color:var(--ink);background:var(--bg);border:1px solid var(--landedge);border-radius:6px;padding:10px 12px;width:100%}
+#nf textarea{min-height:120px;resize:vertical}
+#nf .row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{min-height:44px;padding:0 18px;border-radius:6px;border:0;background:var(--shu);color:#fff;font:700 16px/1 inherit;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--landedge)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn:focus-visible,#nf textarea:focus-visible,#nf select:focus-visible{outline:3px solid var(--shu);outline-offset:2px}
+#nlist{list-style:none;margin:0;padding:0;display:grid;gap:2px;background:var(--line);border:2px solid var(--line);border-radius:8px;overflow:hidden}
+#nlist li{background:var(--bg);padding:16px 18px}
+#nlist .tg{font-size:13px;font-weight:700;color:var(--shu2)}
+#nlist .tx{white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0 0}
+#nlist .ac{display:flex;gap:8px;margin-top:10px}
+#nlist .ac button{min-height:36px;padding:0 12px;font-size:14px}
+#nempty{color:var(--mute)}
+@media(max-width:900px){.notes{grid-template-columns:minmax(0,1fr)}}
+#nlist{list-style:none;margin:0;padding:0;display:grid;gap:2px;background:var(--line);border:2px solid var(--line);border-radius:8px;overflow:hidden}
+#nlist li{background:var(--bg);padding:16px 18px}
+#nlist .tg{font-size:13px;font-weight:700;color:var(--shu2)}
+#nlist .tx{white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0 0}
+#nempty{color:var(--mute)}
+.notes{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,64px);align-items:start}
+@media(max-width:900px){.notes{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.stays{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .wrap,.budget{grid-template-columns:minmax(0,1fr)}.acts,.cols{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}}
+@media(min-width:901px){.mapcol{position:sticky;top:76px}}
+@media(max-width:520px){.stays{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 3.8em;font-size:14px}nav .scroll{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav><b>George Halios Japan Trip</b><div class="scroll"><a href="#route">Route</a><a href="#notes">Notes</a><a href="#days">Days</a><a href="#stays">Stays</a><a href="#budget">Budget</a><a href="#join">Join us</a></div></nav>
+
+<header class="hero band" id="route">
+<div class="wrap">
+<div>
+<span class="dates">12–25 May 2027</span>
+<h1>George Halios Japan Trip</h1>
+<p class="sub">Two weeks from Tokyo through the Japanese Alps to Kyoto and Osaka: three days of city, six in mountain villages with a small rental car, and four in old Kyoto. Friends are welcome to join.</p>
+<div class="figs">
+<div><strong>14 days</strong><span>Tokyo in, Osaka out</span></div>
+<div><strong>6 days</strong><span>by kei car through the Alps</span></div>
+<div><strong>≈ €2,240</strong><span>per person, flights included</span></div>
+<div><strong>1 night</strong><span>camping in Kamikochi</span></div>
+</div>
+</div>
+<div class="mapcol">
+<div class="mapbox">
+<svg class="map" id="map" viewBox="0 0 1000 640" role="img" aria-label="Map of central Japan showing the trip route">
+<path class="land" d="M-5,272.1L-4.4,272.4L-0.9,269.1L0.5,268.3L2.7,267.5L2,264.6L7.6,260.6L11.8,260.6L15.4,259.7L18.9,257.7L26.7,252L26,248.7L35.8,245.9L45.7,243.8L50.7,243L54.2,240.6L59.1,244.2L61.2,248.7L64.1,250.8L66.9,255.3L69.7,261L69.7,265L68.3,268.3L64.8,265.9L60.5,268.7L58.4,273.6L57,276.9L55.6,278.9L50,285.4L46.4,290.7L46.4,295.6L48.5,296.8L50.7,296.4L50.7,292.3L53.5,289.9L55.6,286.2L58.4,284.2L59.8,289.5L62,290.3L62.7,291.1L61.2,292.7L59.1,292.7L57,292.3L56.3,296.4L69,303.3L71.8,302.1L73.2,300.5L75.4,304.5L74.7,307.8L73.2,309.8L71.8,314.3L71.1,316.3L72.5,319.2L74.7,317.5L76.8,313.5L78.9,309.4L82.4,309.8L87.4,312.3L88.8,310.6L88.8,304.9L83.1,306.2L78.2,304.1L76.1,297.6L80.3,293.5L83.1,292.7L88.8,292.3L91.6,291.5L93,289.5L95.1,287L95.8,284.6L100.8,281.7L99.4,285.4L98.7,289.1L102.2,290.7L104.3,292.3L103.6,296L104.3,298.4L103.6,300.1L103.6,300.9L105.7,301.3L107.1,300.9L108.5,298.8L110,294.8L110,299.2L109.2,303.7L110,307L113.5,308.2L119.1,308.6L121.2,308.2L122.7,307.4L126.9,305.3L128.3,302.5L132.5,298.8L136.8,296L141,298L140.3,299.2L135.4,301.3L134,308.2L131.8,309.8L136.1,311L146.7,308.6L151.6,308.6L154.4,306.6L156.5,303.3L156.5,298.4L150.9,301.3L148.8,296.8L145.2,295.6L148.1,291.5L154.4,289.5L156.5,291.1L158,294.8L162.2,294.4L165.7,298.8L168.5,300.1L173.5,298L171.4,297.2L170,295.2L167.1,289.9L167.8,288.3L170,287.8L172.1,289.9L174.2,288.7L177.7,287.4L177,285.8L175.6,284.2L174.2,282.6L173.5,279.3L172.8,278.1L170,274.8L169.2,272L171.4,271.6L174.9,274.4L177,276.4L179.8,278.1L186.9,276.4L188.3,278.9L190.4,280.5L194,278.1L196.1,275.2L200.3,276L202.4,274.8L202.4,272L198.9,269.1L200.3,263.8L201,260.6L200.3,257.7L197.5,258.1L197.5,251.2L202.4,248.7L209.5,242.6L212.3,247.1L212.3,249.1L213.7,252.8L215.1,257.3L214.4,260.1L212.3,260.1L210.9,263L214.4,265.4L215.1,268.3L219.4,267.5L220.8,263.4L222.2,262.2L222.2,260.6L222.2,257.3L224.3,254.4L224.3,252.4L224.3,247.9L225.7,243.8L225.7,239.8L222.9,235.3L220.8,231.2L219.4,227.9L215.1,224.6L208.1,216.9L204.5,213.6L205.2,206.7L204.5,201.4L200.3,195.2L197.5,192.4L198.9,185.8L203.1,182.9L206,179.7L209.5,171.9L212.3,166.2L214.4,158.8L224.3,146.5L227.1,140.7L229.2,137L232.1,131.3L229.2,126L230,124.3L234.2,123.9L237.7,124.3L244.8,121.4L260.3,107.5L264.5,101.3L273.7,96.8L280.8,90.6L290,80.3L331.6,24.3L340.8,7.8L346,-5L422.4,-5L422.4,-5L426.9,-3.4L432.5,0.3L440.3,1.2L449.5,-0.5L460.8,1.2L467.1,-0.1L470.6,-5L1005,-5L1005,280.6L1002.9,278.5L999.4,274.8L996.5,272.4L991.6,267.9L989.5,268.7L986.7,265.9L980.3,265L974.7,267.5L978.2,273.6L973.3,276.4L969.7,278.9L969,276.9L966.9,276.4L964.8,274.8L963.4,274.8L960.5,273.2L959.1,275.2L958.4,278.9L955.6,276.9L954.9,273.2L952.1,273.2L951.4,277.7L948.5,281.7L945.7,278.1L946.4,272.4L944.3,269.5L942.9,274.8L945,282.1L947.8,287L947.8,289.9L950.7,296.8L948.5,300.1L948.5,303.3L948.5,303.7L946.4,306.2L940.1,310.2L934.4,315.1L928.8,315.9L924.5,314.3L921.7,315.1L920.3,317.5L923.8,319.2L927.4,321.2L928.8,322.8L928.1,326.1L928.8,330.5L926.7,330.1L921.7,328.1L918.9,330.1L920.3,333.4L923.1,336.2L922.4,345.2L921.7,348L921.7,352.1L921,354.9L923.1,357.7L924.5,354.9L926.7,356.5L930.2,362.2L938,363L940.1,366.7L936.5,370.7L937.3,371.5L937.3,372.3L938,373.1L936.5,376.8L929.5,376.4L924.5,380L923.8,383.7L925.3,388.1L927.4,390.6L928.8,393L926.7,393.8L924.5,394.2L919.6,393L916.8,395L914.7,394.2L914,392.6L914.7,389.8L914.7,384.9L911.8,378L916.8,375.6L915.4,374L912.5,372.7L911.1,369.1L905.5,362.2L905.5,360.2L904.1,357.7L902,357.3L900.5,352.5L897.7,354.1L893.5,353.7L889.3,354.5L885.7,351.3L875.1,350L858.9,353.7L849.7,355.3L839.8,358.1L830,363.4L822.9,370.3L822.2,382.5L825,393.8L818,390.6L811.6,400.3L809.5,408.4L808.8,413.6L815.1,414.8L813.7,419.3L813,423.7L810.9,427L813.7,432.6L820.1,434.7L822.2,440.3L822.9,449.2L821.5,457.3L817.3,458.1L813.7,460.9L811.6,464.1L810.9,467.4L808.8,472.2L806,476.2L804.5,479.5L802.4,481.9L799.6,482.7L797.5,485.1L796.1,487.1L794,490.3L794.7,493.2L793.3,494.8L791.8,498L791.1,502L791.8,506.4L792.5,510.1L790.4,511.3L789,511.3L786.9,509.7L782.7,507.6L773.5,515.3L767.1,518.9L761.5,522.9L758.7,521.3L755.8,518.9L753.7,515.7L749.5,510.9L750.9,506.8L749.5,505.2L748.1,504L746.7,503.2L745.3,502.4L744.5,500.4L744.5,496L743.8,491.1L746.7,489.1L747.4,486.7L750.2,485.9L746.7,478.6L744.5,471L746.7,467.4L747.4,463.3L747.4,462.5L747.4,457.7L746,455.3L747.4,452L750.2,449.2L753,448.8L750.9,445.2L749.5,442.7L748.1,437.1L747.4,431.4L750.2,425.8L752.3,420.1L760.1,420.9L765.7,422.1L770,421.7L773.5,421.7L776.3,419.3L765.7,407.6L762.2,402.7L755.8,397.5L743.8,394.2L734.7,393.4L728.3,396.2L722.7,398.7L712.8,399.1L706.4,403.5L701.5,414.4L695.8,418.9L695.1,426.2L697.3,428.6L697.3,423.7L700.1,421.7L702.2,422.5L698.7,431.4L690.2,436.3L682.4,439.9L676.8,442.7L669.7,446.4L667.6,449.6L666.2,453.2L664.1,456.5L662.7,461.3L662.7,463.3L664.8,468.2L662,472.6L659.8,474.6L655.6,482.7L647.1,488.7L640.1,495.2L637.3,507.6L635.8,512.1L637.3,516.9L642.2,518.1L645,521.3L643.6,523.3L635.1,521.7L607.6,508.9L591.4,506L577.3,506L557.5,512.5L536.3,505.2L518.7,503.6L509.5,503.6L485.5,506L468.5,510.9L429.7,524.5L420.5,523.7L410.7,526.6L407.8,527L405,527L406.4,524.1L407.8,522.5L410,517.7L412.1,510.9L416.3,506.4L422,512.9L422.7,514.5L423.4,516.1L425.5,514.1L425.5,512.9L429,511.3L431.8,509.7L434.7,508.5L441,504.4L449.5,498.8L453,497.2L457.2,490.7L460.8,491.5L460.8,496.4L460.1,500.4L461.5,500.8L462.9,496.8L462.9,491.9L467.1,493.2L468.5,491.9L462.9,489.5L465,485.1L465.7,482.3L465,480.7L460.1,475L456.5,472.2L454.4,473.4L450.2,472.2L446,470.6L442.4,473.8L440.3,472.6L439.6,477L438.9,481.5L435.4,483.1L435.4,478.2L432.5,478.6L429.7,477L425.5,477L422,477.8L419.1,479.9L416.3,477.8L412.1,479.9L407.8,479L405.7,478.2L402.2,473.8L400.8,472.2L397.2,468.2L393.7,466.5L394.4,460.5L398.7,450.8L398,444.8L395.8,447.6L393.7,454L390.2,459.7L388.8,463.3L387.4,467.8L385.2,480.3L387.4,483.1L389.5,487.1L394.4,489.9L396.5,495.2L396.5,499.2L391.6,498.4L385.2,495.6L378.2,491.5L374,488.7L371.8,485.5L371.1,481.9L373.2,477.4L374,473L375.4,469.4L375.4,465.7L374,460.9L371.1,457.3L368.3,457.3L366.9,451.6L366.9,445.6L366.9,441.1L367.6,437.5L369,433L371.1,429L374,424.6L375.4,420.5L378.2,416.1L378.9,409.6L379.6,405.1L376.8,404.3L374,411.6L372.5,416.9L371.1,412L371.1,408.4L368.3,407.6L370.4,418.9L365.5,420.1L364.8,414.8L362.7,414.8L362.7,420.9L358.4,421.7L353.5,420.1L352.1,420.9L347.8,420.1L339.4,426.2L335.1,430.2L333,433.8L333,435.5L332.3,437.9L331.6,439.1L332.3,440.3L335.8,440.7L332.3,443.1L333,447.6L330.9,453.2L326.7,461.7L316.8,474.2L310.4,482.7L309,493.2L308.3,497.6L307.6,502.8L308.3,504L310.4,507.6L311.1,508.5L313.2,509.7L312.5,512.5L311.8,515.7L311.8,518.1L314,521.7L317.5,522.9L326,522.9L330.2,524.1L333,527L335.8,530.2L338.7,533L353.5,542.6L363.4,547.1L365.5,549.1L367.6,548.3L370.4,548.3L373.2,549.1L374.7,550.7L376.1,553.5L376.8,555.9L377.5,558.3L378.9,560.7L381.7,561.5L383.8,561.5L385.2,561.5L387.4,563.9L387.4,566.7L386,575.2L383.1,574L381,574L378.9,574.8L377.5,576.8L378.2,578.4L379.6,580L381.7,580.4L384.5,580.4L381,583.2L380.3,584.8L378.9,586.8L380.3,589.2L381.7,593.2L382.4,597.6L381.7,601.2L379.6,602.8L372.5,605.2L369.7,606L366.2,605.6L362,604.4L357.7,602.4L357.7,599.6L360.5,598.8L364.8,599.6L368.3,601.2L371.1,602.8L370.4,601.2L370.4,599.2L369.7,598L372.5,599.6L374,594.8L371.8,591.6L368.3,590.4L364.1,591.6L364.8,593.2L364.8,594L364.1,594.8L364.1,596.4L357.7,591.6L354.2,594.4L348.5,595.6L343.6,594.4L345,590.8L347.8,586L344.3,585.2L338.7,587.2L333,590L336.5,591.2L336.5,594L334.4,596.8L328.1,599.2L325.2,601.6L321.7,602L318.2,598L317.5,599.6L316.8,600L316.1,600.8L316.1,602.8L310.4,600L308.3,599.6L307.6,602.4L306.2,604.8L304.8,606L306.9,610L304.8,610L298.4,608L290,613.6L287.8,616L281.5,616L271.6,620.8L264.5,628L263.8,634.8L266.7,636.4L268.1,637.2L268.8,638.8L267.4,642L266.7,643.2L264.5,644L263.1,644.8L262.6,645L261.3,645L261.3,645L259.6,644L256.8,639.6L255.4,638.8L254,640L251.1,644.8L251,645L29.9,645L29.9,645L32.3,640.4L33,640L34.4,639.2L35.1,638.8L35.1,637.6L35.1,635.6L33.7,632L38.7,631.6L46.4,632.4L47.1,628.8L45,625.2L42.2,620L38.7,620.4L36.5,610.4L33,607.2L28.1,602.8L21.7,601.2L23.8,596.8L30.2,589.2L50.7,583.2L59.8,575.2L64.8,570.3L72.5,562.7L78.9,553.5L83.1,549.5L83.1,543.8L83.1,541.4L86.7,540.2L88.1,537.8L90.2,536.2L90.9,532.2L90.9,527L91.6,519.7L89.5,513.7L88.8,508.1L90.9,500L88.1,501.6L84.5,502.8L81,500.8L76.8,496L71.8,496.4L66.2,496.8L66.2,502.8L59.8,503.6L59.8,498L52.8,500.4L57,510.1L51.4,508.9L50,503.6L46.4,504L45.7,509.7L31.6,512.5L25.2,515.3L18.9,516.1L13.2,512.1L5.5,512.1L2,511.7L-2.3,506L-5,505L-5,272.1ZM1005,412.4L1000.8,412.4L994.4,417.3L988.1,421.7L986.7,424.6L985.3,429L983.1,432.2L983.1,436.3L982.4,440.7L981,443.5L978.9,446L976.1,448.8L970.4,449.6L966.9,450L964.8,449.2L962,450L959.1,450.4L958.4,449.2L955.6,447.6L955.6,445.2L955.6,441.9L952.8,439.9L947.1,437.5L942.2,437.1L941.5,435.1L941.5,432.2L944.3,432.2L947.8,432.6L950,433L952.8,432.2L954.9,431L956.3,429L959.1,428.6L962.7,429.8L964.1,428.6L964.8,426.6L964.1,423.3L962,421.3L957.7,420.1L957.7,417.7L959.8,415.3L960.5,412.4L960.5,410L958.4,405.5L957.7,402.7L958.4,394.2L954.9,388.5L955.6,385.7L954.9,382.1L955.6,378.8L961.3,375.2L964.1,372.7L964.1,367.5L960.5,361.4L960.5,356.1L952.8,353.3L947.1,351.3L947.1,350L951.4,350.4L955.6,347.6L955.6,343.1L958.4,340.3L959.8,336.2L969,339.1L971.8,335.8L971.8,332.2L970.4,324.9L973.3,322.4L978.9,320.4L982.4,317.1L986.7,316.3L991.6,312.7L994.4,308.6L998.7,303.3L1004.3,296L1005,296.1L1005,412.4ZM890.9,645L891.4,642.4L897,637.6L903.4,637.6L906.9,643.2L906.2,645L890.9,645ZM846.9,570.7L849,569.1L851.1,566.3L853.3,565.5L853.3,569.5L852.5,577.2L849.7,584.8L846.9,588L844.1,583.6L844.1,580.8L846.2,572.4ZM-5,590L-4.4,591.2L-0.2,596.4L2,600.4L-2.3,602L-5,602.8L-5,590ZM-5,535L-2.3,533.8L2.7,526.6L6.2,521.3L10.4,520.1L10.4,520.1L15.4,524.1L15.4,527L13.2,530.2L10.4,533.4L9,538.6L6.9,544.6L1.2,549.5L-3.7,556.7L-5,558.6L-5,535ZM875.8,479L880.1,481.1L882.2,484.7L883.6,489.1L884.3,494.8L883.6,500.4L882.9,503.2L880.8,503.6L876.5,503.6L864.5,497.6L863.1,493.6L863.1,482.3L863.8,475L873,477ZM50,562.3L57,556.7L60.5,561.1L53.5,565.5L51.4,564.3ZM381,546.7L382.4,545L383.8,545.5L383.8,547.1L383.1,549.1L380.3,550.7L378.9,551.9L378.2,549.9L376.8,547.9ZM380.3,538.2L381.7,536.6L384.5,536.2L383.1,538.2L383.1,539.8L380.3,540.6L377.5,542.6L374,543.4L372.5,542.2L375.4,540.6ZM362.7,456.1L364.8,456.1L367.6,459.7L367.6,462.5L365.5,463.3L365.5,464.9L364.1,464.9Z"/>
+<text class="sea" x="120" y="60">Sea of Japan</text>
+<text class="sea" x="560" y="610">Pacific Ocean</text>
+<text class="alps" x="581" y="314">Japanese Alps</text>
+<g id="routes"></g>
+<g id="stops"></g>
+</svg>
+<svg class="mini" viewBox="0 0 220 260" aria-hidden="true"><path d="M63,170L62.5,170.6L61.4,170.4L60.8,169.6L61,168.7L62.1,168L63.1,169.4ZM123.3,145.4L122.1,145.5L121.8,145.3L122.5,145L122.6,144.3L123,143.2L123,142.9L122.1,142.8L122.1,141.5L122.8,140.2L124.7,138.2L125.2,137.9L125.3,138.7L124.7,140.8L124.6,141.6L126,141.7L125.1,144.2ZM81.9,198.4L80.6,199.7L79.5,199.6L78.9,199L78.7,198.4L79.8,197.3L80.7,195.7L81.6,195L82.3,194.7L82.8,194.7L81.6,196.8ZM29.7,256.1L28.3,256.4L27.6,256.1L26.9,254.4L28.2,253.3L30,254.4L30.3,254.7ZM33.8,254.3L32.8,254.4L32.7,253.6L33.5,251.7L33.6,250.4L34.4,248.7L34.8,248.3L35,248.2L35.3,248.7L35,250.8L34.2,252.4ZM23.2,228.3L22.2,228.8L22.1,228.3L21.7,228.1L22.4,227.4L22.4,227.1L21.9,226.6L22.4,224.8L22.3,224.1L24.2,223.8L24.6,224.5L24.6,226.7ZM13.4,200.8L12.7,201.4L12.3,200.5L12.7,197.9L14.1,198.5L14.1,199.3ZM14.7,197.5L14.5,198.2L13.7,197.7L13.3,197.2L14,195L14,194.1L14,193.7L15.5,192.6L15.8,192.8L15.9,193.1L15.7,193.6L15.8,194.7L14.7,196.5ZM6,220.3L6.5,220.7L7.2,220.5L7.7,220.4L8.1,220.6L8.6,221.6L8.8,222.2L7.9,222.3L7.5,222.4L7,223.2L6.3,222.9L5.9,222.5L5.8,222.1ZM26.8,225.5L25.7,225.5L25.3,225.4L25.1,224.9L26.6,224L27.7,224.2L27.3,225ZM156.3,23.6L155.8,24.7L155.2,23.1L155.1,21.3L155.4,21.3L156.1,21.6L156.3,22.4ZM159,27.3L158.2,27.4L157.2,26.7L157.1,25.8L157.8,25.1L158.5,25.3L159.2,26.3L159.4,26.7ZM137,78.1L136.8,78.2L136.5,78.1L136.2,76.8L136.4,76.2L137.2,75.7L138,75.6L137.3,77.9ZM74.9,195.6L74.7,195.9L74.5,195.8L73.7,196.4L73.5,195.8L72.9,195.4L72.8,195L74.6,194.8L75.1,195ZM136.7,192L136.6,192.7L135.9,192.5L135.6,192.1L135.7,191.3L136.4,191.3ZM11,219.5L10.7,219.6L10.3,218.3L10,217.9L10.5,217.6L11.4,215.3L11.6,216.2L11.9,217.1L12.3,217.3L11.9,218L11.4,218.2ZM16,214L15.2,214.6L14.5,214.6L15.1,213.8L15.2,213.5L15.7,212.4L16.6,212L17,211.9L16.2,213.1ZM19.7,206.3L18.8,206.9L18.2,206.4L18.5,205.2L18.8,204.7L19.5,205.2ZM53.4,201L53,201.6L52,201.4L52.4,200.9L52.7,200.3L53,200.1L53.2,200.8ZM49.6,203.5L50.2,204L51.6,203.8L51.8,203.9L51.4,204.4L50.8,204.9L49.6,204.5L48.9,204.5L48.9,203.7L48.9,203.4ZM18.8,236.4L18.4,236.7L18.6,235.6L19.6,234.6L19.7,235.2ZM189.6,44.3L191.2,44.4L191.9,44.4L193,44.6L197.6,47.2L199,47.5L200.4,47.5L201.4,47.3L202.3,46.6L205.1,43.5L208,40.7L208.4,40.8L208.4,41.6L208.2,42.4L206.9,45L205.4,48.5L205.1,50.3L205.6,52L206.5,53.4L207.2,55.3L208,58L209.2,58.3L209.8,58.4L211,57.6L212,56.6L213,56.4L214,56.6L212.7,57.3L211.4,58.2L210.4,59.8L210,60.1L208.8,60L208.1,60.1L206.7,60.8L205.4,61.5L204.2,62.5L202.9,63L201.5,63.1L199.4,63.9L198,63.9L195.4,63.3L194.2,63.4L191.4,65L188.9,67.2L186.7,69.6L184.9,72.6L184.1,74.1L183.7,75.8L183.6,77L183.4,78.1L183,78.8L182.5,79.4L181,79.1L178.5,77.5L173.7,75.2L168.6,71.7L165.7,70L160.4,70.5L155.3,73.9L154.8,73.6L152.9,71.3L151.9,70.4L150.8,70.1L149.9,70.1L149.1,70.3L148,71.5L147.5,72.3L147.2,73.3L147.2,74L147.3,74.7L148.4,76.2L149.7,77.3L150.3,77.5L151.6,77.4L152.2,77.5L154.3,79.8L156.7,81.9L157.3,82.6L156.4,83.3L155.4,83.7L154.3,83.6L153.2,83.3L151.3,82.4L150.5,83.2L149.2,84.8L148.5,86.5L148,87.3L146.6,88.3L145.1,88.8L144.4,88.6L143.8,88L143.4,87.2L143.3,86.3L143.6,84.4L144.3,82.6L144.6,80.9L144,78.3L143.6,77.8L142,76.3L141.3,74.9L141.1,73.1L141.2,72.1L141.6,69.9L142,68.8L142.7,68.4L143.5,68.2L144.7,67.4L146,66.4L147.3,65.2L148.5,63.8L149.2,62.2L148.1,60.2L147.9,59.1L148.1,58L149.2,57.4L150.4,57.8L152.8,59.4L153.3,59.6L154.9,59.7L157.1,60L158.4,59.9L159,59.7L160,58.4L160.4,56.7L160.2,54.5L160.2,52.3L160.8,50.5L162.7,47.7L163.2,46L163.4,41.9L164.1,40L164.6,38.2L164.9,34.2L164.2,30.3L163.4,28.4L162.5,26.7L162.6,24.9L163.3,23.3L163.3,22.9L163.5,22.4L164.9,22.1L165.5,21.8L166.1,21L166.8,20.5L167.3,21L167.7,21.8L169.6,23.7L172.6,27.2L176.1,32.4L178.2,35L180.6,37.3L183.1,39.6L185.9,41.6L187.6,42.6L188.8,44.1ZM36.4,208.4L38,208.9L38.7,208.9L39.3,208.7L40.3,208.1L41.3,207.7L42.1,207.9L42.7,208.4L43.1,209.1L42.9,209.9L41.7,211.5L40.8,213.2L43,213.5L45.1,213.5L44.6,214.6L44.6,215.5L45.2,215.9L45.8,216.5L45.6,217L45.3,217.6L46.5,218.4L46.4,218.9L46.1,219.4L43.1,223.1L42.3,224.9L41.7,226.9L41.1,228.4L40.7,229.9L40.4,231.5L39.9,233.2L40,234.7L39.9,236.2L38.4,240L37.3,239.9L36,239.5L35.2,239.6L34.7,240.4L35.5,242.1L33.1,244.2L30.5,245.5L30.4,244.9L30.7,244.4L31.1,244L31.4,243.6L31.8,241.9L31.5,240.3L30.8,238.3L30.7,237.6L31.2,237.3L31.6,237.2L31.8,236.9L31.8,236.2L31.6,235.7L30.8,235.6L30.1,235.5L29.6,236.3L28.9,237.8L28.6,239.2L28.7,240L29,240.8L30,242L29.7,242.7L29.3,243.2L26,242L25.2,241.9L24.6,241.6L23.9,240L25.3,239.6L25.7,239.4L25.9,238.8L26.1,237.2L25.4,235.9L24.9,235.4L24.4,234.8L24.7,233.7L24.6,232.3L24.5,230.2L24.8,229.9L26,229.5L27,228.4L27.8,227.2L29,225L29.9,222.7L29,222.6L28.2,222.1L29.1,221L28.8,219.6L27.5,217.9L26.8,215.8L25.6,214.9L25,214.6L24.3,215.1L23.7,215.7L24.3,217L24.2,218.2L24.3,219.3L24.9,219.4L25.6,219.1L26.1,219.3L26.4,219.9L26.5,220.7L26.3,221.5L25.8,221.9L25.1,221.8L24.5,221.4L24,220.8L22.8,220.5L21.6,221.2L20.4,222.6L19.4,223.4L19.8,222.3L20.1,221.1L19.6,220.3L18.4,219L18.1,218.2L18.1,217.2L18.3,216.3L19.5,217.4L20.1,218.7L21,219.3L22.1,219.3L21.2,217.3L20.9,216.8L19.7,216L18.1,214.5L17.1,213.8L17.5,212.2L18.1,211.9L18.6,212L20.3,212.5L20.5,211.7L20.2,211.3L20.1,210.8L21.2,210.2L23,209.6L23.4,209.4L23.8,208.8L24.2,208.5L25.5,208.5L26.6,208L27.5,206.5L27.7,205.7L28,205.1L30.3,203.9L30.8,203.7L32.3,203.9L33.7,204.5L34.4,205.9L35,207.4ZM75,198.9L76.6,199.5L78.3,199.3L78.3,202L78.6,202.9L79,203.7L78.8,204.9L79.6,205.3L77.3,206.6L75.2,208.4L74.3,209.6L73.6,210.8L73.1,212.1L72.8,213.6L72.1,213L70.1,210.7L68.9,210L66.8,209.7L66.2,209.8L62,212L61.4,213.6L60.3,216L59.8,216.8L59.1,217L58.7,217.4L58.2,219.5L56.9,220.7L56.1,220.8L54.8,220.4L54.2,220.6L55,218.6L53.7,218.4L52.4,218.4L52.4,217.1L51.6,216.3L52.2,215.3L52.2,214.6L52.5,214.1L52.6,213.5L52.6,212.9L51.8,212.8L51.3,212.4L51.4,210.9L50.9,210.9L49.8,211.1L47.5,212.2L46.8,212.2L47.8,211.5L49.9,210.4L50.8,209.8L52.9,208L54.2,207.2L54.9,205.7L55.1,204.8L55.5,204L55.9,202.8L56.6,202.3L57.7,201.3L58.4,201.4L59.1,202.7L60.1,203.7L60.8,203.6L62.2,203.1L62.8,203L64.2,203.1L65.6,202.4L66.1,201.6L66.3,200.7L65.8,199.1L66.5,199.2L67.1,199.2L68.5,198.1L70,197.6L71.5,197.4L73.3,198ZM158.2,89.6L158.7,89.9L160.9,89.1L160.5,91.6L160.3,94.1L160.5,98.2L160.6,100L161,101.8L162,103.1L163.2,104L165.1,106.9L166.1,110.5L166.8,112.2L167.3,114L167.4,114.8L167.4,115.7L167.3,116.8L167.5,117.7L167.3,120.5L166.4,123.8L166.3,125.5L165.6,125.8L165.2,126.6L164.8,127L164.4,127.3L163.8,127.3L163.4,127.6L163.2,128.5L163,129.4L162.5,130.1L162.1,131L161.7,133L161.6,135L161.1,136.5L159.9,136.9L158.5,136.8L156.7,137.5L156.4,137.9L155,140.4L154.6,141.9L154.6,143.5L155,145.4L155.5,147.4L155.9,150.9L155.4,156.3L155,158L154.2,159.1L153.5,159.7L152.9,160.3L152.2,162L150.9,165.5L150.8,166.4L150.8,167.3L150.5,168.5L150.2,169.6L150.5,170.9L150.9,172.2L152.5,175.4L153.2,176.3L153.9,177.2L151.1,178.1L150.6,178.6L148.9,180.4L148.3,182.1L148.4,184L148.1,184.7L147.6,185.3L147.1,185.7L145.2,186.5L144,187.4L142.8,188.7L142.4,189.4L141.4,189.2L140.9,188.6L141.4,187.8L141.3,186.9L141.5,184.5L141.2,183.5L142.2,182.8L142.6,181.7L143.7,180.8L144.4,179.9L144.5,179.3L143.8,178.5L143.2,178L142.2,178L141.3,178.2L140.7,178.9L140.5,179.8L140.6,180.2L140.5,180.6L139.1,181.9L139.3,183.2L139.7,183.9L140.2,184.2L140,184.7L139.4,185.7L138.9,185.8L138,184.3L136.9,183.5L135.6,183.5L134.2,183.8L133.2,184.8L132.8,185.7L132.6,186.5L132.7,188.6L132.2,190.3L131.4,191.8L131,192.4L130,193.4L129.2,193.6L128.7,193.1L128.3,192.4L128.8,189.8L128.8,188.3L130,187.6L129,186.5L127.8,186.1L126.1,186.7L125.6,187.3L125.3,188.2L124.3,189.2L123.3,190.2L122.2,191.9L121.4,193.9L118.8,193.3L117.5,193.1L116.1,193.1L113.6,192.9L110.8,193.3L107.7,194.1L107.9,193.5L110.5,192.3L110.6,192L110.3,191.3L109.7,191.3L108.2,191.5L107.4,191.4L107,190.7L106.5,190.4L106.2,190.7L106.3,192.1L105.9,192.3L105.4,191.9L105.6,190.8L105.2,189.3L105.2,188.3L105.7,187.4L105.2,187.1L104.6,187.2L103.8,187.6L103.2,188.2L101.8,191.1L101.3,192.7L102.3,194L105.1,195.9L105.5,196.3L105.5,197.1L105.2,197.9L104.5,198.3L101.4,198.9L98.9,200.1L98.1,201.3L95.7,205.9L93.9,209L91.2,210.1L88.2,209.1L87.5,208.1L86.9,206.7L85.8,205.5L84.9,204.1L84.3,202.5L84.4,200L84,198.4L84.4,198L86,197.1L86.5,196.5L87.4,195.3L87.8,194.6L87.8,193.6L87.1,193L85.1,193.1L83.3,193.4L81.9,192.9L80.1,191.7L79.6,191.4L77.7,191.3L76.4,191.6L75,192L73.6,192.2L73.1,192.4L71.5,193.9L70.3,194.9L69.1,195.4L66.7,195.5L65.5,195.8L64.2,196.3L63.9,196.3L62.6,197L61.1,197.6L60.2,198.2L58.8,197.8L55.8,198.9L54.3,199L52.9,198.5L51.5,197.5L50.2,197.9L49.3,199.3L48.9,202.2L48.3,203.5L48.2,205L47.5,204.8L43.5,202L43.3,201.9L40,202.4L39.2,202.6L38.2,203.2L37.1,203.4L36.1,203L35.2,202.3L34.2,202.5L33.3,203L32.9,198.8L33.1,198.3L33.7,197.5L34.3,196.9L35.9,196.7L37.5,196.9L38.6,196.6L39.5,195.8L40.5,194.6L41.7,193.6L43.2,192.9L44.7,192L46,190.8L47.2,189.4L48.3,188.4L49.5,187.6L51.4,185.6L53.9,183.4L54.9,181.7L55.4,181.3L57.6,180.4L60.4,179.7L61.8,179.7L63.1,181.2L63.8,180.9L64.5,180.6L66,180.4L67.5,180.6L69,180.6L70.4,180.4L73.2,179.9L74.7,179.4L76.2,178.6L81.3,178.1L84.9,176.9L85.4,176.9L86,177.2L86,178.2L85.6,179.2L86,179.8L86.7,180.1L90,180.3L91,180.5L92.4,179.8L93.7,179L95,177.8L96,176.5L95.1,175L94.9,173.2L95.7,171.3L96.7,169.7L98,168.7L99.2,167.6L101.6,164.5L103.3,161.9L103.9,158.7L103.6,155L105.1,152.2L106.5,151.7L109.4,150.4L110.9,150L111.1,150.6L111,151.3L108.8,153.7L107.5,154.6L106.8,155L106.1,155.4L105.8,156.2L106.9,157.6L107.2,158.6L107.1,159.6L107.2,160.5L108.5,161.4L110,161.7L110.6,161.7L111.1,161.5L112.8,159.1L113.2,158.7L118,157L120.4,155.7L121.7,155.4L122.9,154.7L125.7,152L126.7,150.8L127.7,149.5L128.4,147.9L129,146.2L129.8,145.1L134.2,142.6L135.6,141.2L136.1,140.5L136.6,138.6L137,136.6L137.5,135L138.2,133.5L139.2,131.9L140.3,130.5L140.9,129.1L141.8,125.6L142.3,123.7L142.6,123L143.1,122.4L143.4,121.7L143.8,120.8L143.9,120L144.1,117.5L144,115.5L143.3,113.8L142.7,113.4L142,113.3L141,113.5L140.2,112.8L140.3,112.2L141.2,112.1L141.8,111.8L142.2,111.2L143,109.4L143.4,107.4L143.5,106.6L142.9,105L142.4,103.1L142.4,102L142.9,100.8L143.7,99.9L144.4,99.7L145.1,99.6L145.8,99.2L146.4,98.7L146.7,98.1L147.3,96.5L147.5,95.5L147.2,93L147.5,92.4L148,91.9L148.7,92.2L149.3,92.3L150.2,92.2L150.9,92.5L151.1,93.1L151.6,97.3L151.8,97.9L152.4,98.3L153,98.3L153.6,97.6L153.9,96.7L154.7,96.6L156.9,97.5L157.7,96.8L158.1,95.8L158.6,94L158.4,92.3L157.8,91.7L157.3,91.8L156.8,92.3L156.3,92.5L153,93.4L153,91.5L153.7,88.8L154.1,87.9L154.7,87.5L156,88L156.7,88.3ZM141.4,216.4L141.2,216.5L140.6,216L140.5,215.6L140.6,215.4L141,215.3L141.8,215.8Z"/><rect x="82.1" y="163.7" width="61.8" height="35.2"/></svg>
+</div>
+<div class="picker"><div class="scroll" id="pick" role="group" aria-label="Show a day on the map"></div>
+<div class="cap" id="cap" aria-live="polite"></div></div>
+</div>
+</div>
+</header>
+
+<section class="band stone" id="notes">
+<div class="wrap notes">
+<div><h2>Trip notes</h2><p class="lead">Running notes on the plan: bookings made, ideas and changes as they happen.</p></div>
+<div><ul id="nlist" hidden></ul><p id="nempty">Loading notes…</p></div>
+</div>
+</section>
+
+<section class="band" id="days">
+<div class="wrap">
+<h2>Three acts: city, mountains, old capital</h2>
+<p class="lead">Drives stay under 2.5 hours a day, and the car is used only in the mountains. Cities are done on trains and highway buses. Tap a day to show it on the map.</p>
+<div class="acts" id="acts"></div>
+</div>
+</section>
+
+<section class="band stone" id="stays">
+<div class="wrap">
+<h2>Thirteen nights, three of them in village inns</h2>
+<p class="lead">Double rooms in business hotels in the cities, and family-run minshuku with dinner and breakfast in the countryside. Prices are per person with two sharing a room.</p>
+<div class="stays" id="staylist"></div>
+</div>
+</section>
+
+<section class="band" id="budget">
+<div class="wrap budget">
+<div>
+<h2>About €2,240 each, all in</h2>
+<p class="big">€760</p>
+<p>left per person under a €3,000 cap. That covers a pricier flight, bad weather, or a splurge night at an onsen ryokan.</p>
+<p class="note">Estimates as of December 2026 at €1 = ¥170 (the market rate is about ¥175). Rooms, car, fuel, tolls and parking are split two ways.</p>
+</div>
+<div class="bars" id="bars"></div>
+</div>
+</section>
+
+<section class="band join" id="join">
+<div class="wrap">
+<h2>Want to come along?</h2>
+<p class="lead">You're welcome for the whole trip or just one act. Tell George by the end of January so the inns and car can be booked for the group.</p>
+<div class="cols">
+<div><h3>What you book yourself</h3><ul><li>Flights into Tokyo, landing 12 May, and out of Osaka (Kansai) on 25 May. Expect about €700–950 return from Cyprus with one stop.</li><li>Travel insurance and a Japan eSIM.</li><li>Joining only part of the trip? Matsumoto (day 4) and Kyoto (day 10) are the easy places to meet us.</li></ul></div>
+<div><h3>What changes with more people</h3><ul><li>With 3–4 of us we'd swap the kei car for a compact or a minivan. The car then costs each person less, but the boot fills up fast, so bring soft bags.</li><li>The Ainokura and Tsumago inns take only a few guests a night, so numbers are needed early.</li><li>Kamikochi rental tents fit 2–4 people.</li></ul></div>
+<div><h3>If you'll share the driving</h3><ul><li>Japan accepts only the 1949 Geneva-type International Driving Permit. In Cyprus it costs €30 from the Road Transport Department.</li><li>Every driver is named on the rental at pickup.</li><li>Traffic drives on the left, and mountain roads are 40–60 km/h.</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>Booking timeline</h2>
+<div class="steps">
+<div class="step"><b>By end of January</b><span>Flights: open-jaw, into Tokyo and out of Osaka</span></div>
+<div class="step"><b>February</b><span>Email the Ainokura and Tsumago minshuku</span></div>
+<div class="step"><b>March</b><span>Kei car from Matsumoto, 16–21 May; Kamikochi tent</span></div>
+<div class="step"><b>April</b><span>Driving permits, insurance, city hotels</span></div>
+<div class="step"><b>One week out</b><span>eSIM, weather check, Kamikochi shuttle times</span></div>
+</div>
+<div class="tips">
+<div><h3>Weather</h3><p>Mid-May sits after Golden Week and before the rainy season, which usually starts in early June. Days are about 15–22°C, but Kamikochi nights can drop close to 0°C.</p></div>
+<div><h3>Money</h3><p>Cards and Suica work in the cities. Carry about ¥30,000 in cash for inns, rural shops and buses.</p></div>
+<div><h3>Taxes</h3><p>Japan's ¥3,000 departure tax is included in the air fare. Kyoto adds ¥400 per person per night on mid-range rooms.</p></div>
+<div><h3>Packing</h3><p>Bring walking shoes for the 8 km Nakasendo trail, a warm layer for the mountains and a small towel for the onsen.</p></div>
+</div>
+</div>
+</section>
+
+<footer class="band">
+<div class="wrap">
+<b>George Halios Japan Trip · 12–25 May 2027</b>
+<p style="margin-top:8px;opacity:.85">The plan may still change. Prices are estimates gathered in December 2026.</p>
+<div class="src">
+<a href="https://www.japan.travel/en/au/plan/expressway-passes">JNTO expressway passes</a>
+<a href="https://www.triptojapan.com/blog/car-rental-cost-japan">Car rental costs</a>
+<a href="https://english.jaf.or.jp/use-jaf-more/drive-in-japan">JAF: driving permits</a>
+<a href="https://visitmatsumoto.com/en/stay/konashidaira-campground">Konashidaira Campground</a>
+<a href="https://www.tabi-nanto.jp/en/archives/4619">Ainokura inns</a>
+<a href="https://kyoto.travel/en/news/tax-change/">Kyoto lodging tax</a>
+<a href="https://www.mlit.go.jp/kankocho/content/001996466.pdf">Departure tax</a>
+<a href="https://www.skyscanner.ie/routes/lca/tyoa/larnaca-to-tokyo.html">Larnaca–Tokyo fares</a>
+</div>
+</div>
+</footer>
+
+<script>
+{
+const P = {"tokyo":{"name":"Tokyo","x":931.4,"y":260.6},"takao":{"name":"Mt Takao","x":841.2,"y":276.3},"matsumoto":{"name":"Matsumoto","x":592.2,"y":128.6},"kamikochi":{"name":"Kamikochi","x":527.5,"y":125},"okuhida":{"name":"Okuhida","x":511.8,"y":139.5},"takayama":{"name":"Takayama","x":452.9,"y":151.7},"shirakawa":{"name":"Shirakawa-go","x":383.5,"y":123},"ainokura":{"name":"Ainokura","x":388,"y":82.2},"gujo":{"name":"Gujo Hachiman","x":394.9,"y":246.4},"tsumago":{"name":"Magome–Tsumago","x":515.7,"y":294.4},"narai":{"name":"Narai-juku","x":561.4,"y":193.6},"kyoto":{"name":"Kyoto","x":158.6,"y":429.9},"nara":{"name":"Nara","x":174.5,"y":501.8},"osaka":{"name":"Osaka","x":107.8,"y":505.6},"kix":{"name":"Kansai Airport","x":54.9,"y":562}};
+const label = {tokyo:[0,-18,'middle'],takao:[0,34,'middle'],matsumoto:[16,-10,'start'],kamikochi:[0,-20,'middle'],okuhida:[0,36,'middle'],takayama:[-16,8,'end'],shirakawa:[-16,8,'end'],ainokura:[-16,6,'end'],gujo:[-16,8,'end'],tsumago:[0,36,'middle'],narai:[16,8,'start'],kyoto:[16,4,'start'],nara:[16,10,'start'],osaka:[14,32,'start'],kix:[16,8,'start']};
+const days = [
+ {d:1,date:'Wed 12 May',t:'Arrive in Tokyo',p:'Land at Haneda or Narita. Evening in Shinjuku: Omoide Yokocho and the free view from the Metropolitan Government Building.',s:'Tokyo',at:['tokyo'],act:0},
+ {d:2,date:'Thu 13 May',t:'Old Tokyo',p:'Senso-ji early, the Yanaka old-town lanes and Ueno, then Shibuya at night.',s:'Tokyo',at:['tokyo'],act:0},
+ {d:3,date:'Fri 14 May',t:'Mt Takao hike',p:'Cheap train out (about ¥400), up Trail 6 and down through the forest. Evening in Shimokitazawa.',s:'Tokyo',at:['takao','tokyo'],act:0},
+ {d:4,date:'Sat 15 May',t:'Bus to Matsumoto',p:'Highway bus from Shinjuku (about 3 h). Matsumoto Castle, one of twelve original castles, and the Nakamachi lanes.',s:'Matsumoto',at:['matsumoto'],act:0},
+ {d:5,date:'Sun 16 May',t:'Car, then camp in Kamikochi',p:'Pick up the kei car and drive to Sawando. Private cars are banned in Kamikochi, so take the shuttle in and walk from Kappa Bridge to Myojin Pond.',s:'Rental tent, Konashidaira',at:['matsumoto','kamikochi'],act:1},
+ {d:6,date:'Mon 17 May',t:'Taisho Pond and onsen',p:'Sunrise at Taisho Pond, then drive through the Abo Tunnel into Okuhida for an outdoor hot-spring bath.',s:'Okuhida minshuku',at:['kamikochi','okuhida'],act:1},
+ {d:7,date:'Tue 18 May',t:'Takayama to Ainokura',p:'Takayama morning market, then Shirakawa-go, ending in quiet Ainokura as the day-trippers leave.',s:'Thatched gassho house',at:['takayama','shirakawa','ainokura'],act:1},
+ {d:8,date:'Wed 19 May',t:'South to the water town',p:'Ainokura at dawn, Suganuma village, then about 2 h south to the canals of Gujo Hachiman.',s:'Gujo Hachiman',at:['ainokura','gujo'],act:1},
+ {d:9,date:'Thu 20 May',t:'Walk the Nakasendo',p:'8 km on the old Edo-era road from Magome to Tsumago, through forest and past waterfalls.',s:'Tsumago minshuku',at:['tsumago'],act:1},
+ {d:10,date:'Fri 21 May',t:'Narai, then Kyoto',p:'Stop at Narai-juku, return the car in Matsumoto, then take the late-afternoon highway bus to Kyoto (about 5 h).',s:'Kyoto',at:['narai','matsumoto','kyoto'],act:1},
+ {d:11,date:'Sat 22 May',t:'Eastern Kyoto',p:'Fushimi Inari before 7:00, then Kiyomizu-dera, the Higashiyama lanes and Gion at dusk.',s:'Kyoto',at:['kyoto'],act:2},
+ {d:12,date:'Sun 23 May',t:'Nara',p:'Todai-ji, the deer park and the old Naramachi lanes.',s:'Kyoto',at:['nara'],act:2},
+ {d:13,date:'Mon 24 May',t:'Arashiyama, then Osaka',p:'Bamboo grove at 7:00, then on to Osaka for street food in Dotonbori and Shinsekai.',s:'Osaka',at:['kyoto','osaka'],act:2},
+ {d:14,date:'Tue 25 May',t:'Fly home',p:'Nankai train to Kansai Airport.',s:'—',at:['kix'],act:2}
+];
+const acts = [['Tokyo','Days 1–4 · trains and buses',''],['Japanese Alps','Days 5–10 · kei car loop from Matsumoto','alps'],['Kyoto, Nara, Osaka','Days 11–14 · trains','']];
+const stays = [
+ ['Nights 1–3','Tokyo','Business hotel, double room','¥6,000'],
+ ['Night 4','Matsumoto','Business hotel near the station','¥5,500'],
+ ['Night 5','Kamikochi','Rental tent at Konashidaira, with a campground bath','¥3,500',1],
+ ['Night 6','Okuhida onsen','Minshuku, dinner and breakfast included','¥12,000'],
+ ['Night 7','Ainokura, Gokayama','150-year-old thatched gassho house, dinner and breakfast','¥13,000',1],
+ ['Night 8','Gujo Hachiman','Guesthouse or small hotel','¥6,000'],
+ ['Night 9','Tsumago','Minshuku on the old post road, dinner and breakfast','¥12,000'],
+ ['Nights 10–12','Kyoto','Business hotel (¥400 city tax included)','¥6,900'],
+ ['Night 13','Osaka','Business hotel in Namba','¥6,000']
+];
+const bars = [['Flights',850],['Beds, 13 nights',569],['Food',253],['Car, 6 days (half)',212],['Sights and onsen',147],['Trains and buses',123],['Insurance, eSIM, permit',85]];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const smooth = ids => { const p = ids.map(i => [P[i].x, P[i].y]); let d = `M${p[0]}`; for (let i = 0; i < p.length - 1; i++) { const a = p[i-1] || p[i], b = p[i], c = p[i+1], e = p[i+2] || c; const c1 = [b[0]+(c[0]-a[0])/6, b[1]+(c[1]-a[1])/6], c2 = [c[0]-(e[0]-b[0])/6, c[1]-(e[1]-b[1])/6]; d += ` C${c1} ${c2} ${c}`; } return d; };
+const line = (a, b) => `M${P[a].x},${P[a].y} L${P[b].x},${P[b].y}`;
+const loop = ['matsumoto','kamikochi','okuhida','takayama','shirakawa','ainokura','gujo','tsumago','narai','matsumoto'];
+document.getElementById('routes').innerHTML =
+ [['tokyo','takao'],['tokyo','matsumoto'],['matsumoto','kyoto'],['kyoto','nara'],['kyoto','osaka'],['osaka','kix']].map(([a,b]) => `<path class="rail" d="${line(a,b)}"/>`).join('') +
+ `<path class="car" d="${smooth(loop)}"/>` +
+ `<text class="tag carT" x="${P.narai.x+16}" y="${P.narai.y+40}">by kei car</text>` +
+ `<text class="tag railT" text-anchor="end" x="${P.kyoto.x+0.3*(P.matsumoto.x-P.kyoto.x)-14}" y="${P.kyoto.y+0.3*(P.matsumoto.y-P.kyoto.y)-4}">highway bus</text>` +
+ `<text class="tag railT" x="${(P.tokyo.x+P.matsumoto.x)/2-40}" y="${(P.tokyo.y+P.matsumoto.y)/2-14}">highway bus</text>`;
+document.getElementById('stops').innerHTML = Object.entries(P).map(([id, s]) => { const [dx, dy, an] = label[id]; return `<g class="stop" data-id="${id}"><circle cx="${s.x}" cy="${s.y}" r="9"/><text x="${s.x+dx}" y="${s.y+dy}" text-anchor="${an}">${esc(s.name)}</text></g>`; }).join('');
+
+document.getElementById('acts').innerHTML = acts.map(([n, m, c], ai) => `<div class="act ${c}"><h3>${n}</h3><div class="meta">${m}</div>` + days.filter(x => x.act === ai).map(x => `<div class="day" data-d="${x.d}" tabindex="0" role="button" aria-label="Show day ${x.d} on the map"><div class="n">${x.d}<small>${x.date.slice(0,3)}</small></div><div><span class="t">${esc(x.t)}</span><p>${esc(x.p)}</p><span class="s">${x.date} · sleep: ${esc(x.s)}</span></div></div>`).join('') + `</div>`).join('');
+document.getElementById('staylist').innerHTML = stays.map(([n, w, t, p, sp]) => `<div class="stay${sp ? ' special' : ''}"><div class="nights">${n}</div><h3>${w}</h3><p>${t}</p><div class="price">${p} <small>per person, per night</small></div></div>`).join('');
+const total = bars.reduce((s, b) => s + b[1], 0), cap = 3000, max = Math.max(...bars.map(b => b[1]), cap - total);
+document.getElementById('bars').innerHTML = bars.map(([n, v]) => `<div class="bar"><span>${n}</span><i style="width:${v/max*100}%"></i><em>€${v.toLocaleString('en-US')}</em></div>`).join('') +
+ `<div class="bar tot"><span>Planned per person</span><span></span><em>€${total.toLocaleString('en-US')}</em></div>` +
+ `<div class="bar buf"><span>Left under €3,000</span><i style="width:${(cap-total)/max*100}%"></i><em>€${(cap-total).toLocaleString('en-US')}</em></div>`;
+
+const pick = document.getElementById('pick'), cap2 = document.getElementById('cap');
+pick.innerHTML = `<button type="button" id="d0" data-d="0" aria-pressed="true">All</button>` + days.map(x => `<button type="button" id="d${x.d}" data-d="${x.d}" aria-pressed="false">${x.d}</button>`).join('');
+const show = n => {
+ const x = days.find(y => y.d === n);
+ for (const b of pick.children) b.setAttribute('aria-pressed', String(+b.dataset.d === n));
+ for (const g of document.querySelectorAll('.stop')) { const on = x && x.at.includes(g.dataset.id); g.classList.toggle('on', !!on); g.classList.toggle('off', !!x && !on); }
+ cap2.innerHTML = x ? `<b>Day ${x.d} · ${x.date} · ${esc(x.t)}</b>${esc(x.p)}` : '<b>The whole route</b>The red line is the six-day kei car loop. Dotted lines are trains and highway buses.';
+ try { localStorage.setItem('jt-day', String(n)); } catch (e) {}
+};
+pick.addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(+b.dataset.d); });
+const acts2 = document.getElementById('acts');
+const goDay = el => { show(+el.dataset.d); document.getElementById('route').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); };
+acts2.addEventListener('click', e => { const el = e.target.closest('.day'); if (el) goDay(el); });
+acts2.addEventListener('keydown', e => { const el = e.target.closest('.day'); if (el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); goDay(el); } });
+let start = 0; try { start = +(localStorage.getItem('jt-day') || 0); } catch (e) {}
+show(days.some(x => x.d === start) ? start : 0);
+}
+</script>
+<script>
+{
+const dates=['Wed 12 May','Thu 13 May','Fri 14 May','Sat 15 May','Sun 16 May','Mon 17 May','Tue 18 May','Wed 19 May','Thu 20 May','Fri 21 May','Sat 22 May','Sun 23 May','Mon 24 May','Tue 25 May'];
+const list=document.getElementById('nlist'),empty=document.getElementById('nempty');
+const tag=n=>{const d=+n.day||0;let s=d>=1&&d<=14?'Day '+d+' · '+dates[d-1]:'Whole trip';if(typeof n.added==='string'&&n.added)s+=' · added '+n.added;return s;};
+fetch('notes.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json();}).then(all=>{
+ const rows=(Array.isArray(all)?all:[]).filter(n=>n&&typeof n.text==='string'&&n.text.trim());
+ rows.sort((a,b)=>(+a.day||0)-(+b.day||0));
+ if(!rows.length){empty.textContent='No notes yet.';return;}
+ list.replaceChildren(...rows.map(n=>{const li=document.createElement('li');const g=document.createElement('div');g.className='tg';g.textContent=tag(n);const p=document.createElement('p');p.className='tx';p.textContent=n.text;li.append(g,p);return li;}));
+ list.hidden=false;empty.hidden=true;
+}).catch(()=>{empty.textContent='Notes could not load right now.';});
+}
+</script>
+</body>
+</html>
